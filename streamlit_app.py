@@ -14,322 +14,35 @@ from services import (
 )
 from utils import money, dataframe_download, ticket_qr
 
-st.set_page_config(page_title=APP_NAME, page_icon=None, layout="wide")
+st.set_page_config(page_title=APP_NAME, page_icon="🎟️", layout="wide")
 initialize_database()
 ensure_default_admin()
 
 st.markdown("""
 <style>
-/* EVENTIFY PRO — vibrant lavender, violet and coral visual system */
-:root {
-    --ev-primary: #7047EB;
-    --ev-primary-dark: #5631C9;
-    --ev-lavender: #F1ECFF;
-    --ev-ink: #242044;
-    --ev-muted: #77738F;
-    --ev-coral: #FF718D;
-    --ev-teal: #28B9AD;
-}
-.block-container {
-    padding-top: 1.65rem;
-    padding-bottom: 3rem;
-    max-width: 1480px;
-}
-[data-testid="stAppViewContainer"] {
-    background:
-      radial-gradient(ellipse at 8% 0%, rgba(112,71,235,.075), transparent 34%),
-      linear-gradient(180deg, #FBFAFF 0%, #F7F5FF 100%);
-}
-[data-testid="stHeader"] { background: rgba(251,250,255,.82); }
-h1, h2, h3 { color: var(--ev-ink); letter-spacing: -.025em; }
-h1 { font-weight: 800; }
-h2, h3 { font-weight: 750; }
-p, label, .stMarkdown { color: #393653; }
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 1.8rem 2rem;
-    border-radius: 24px;
-    background: linear-gradient(118deg, #5631C9 0%, #7047EB 52%, #A56AF2 100%);
-    color: #fff;
-    margin-bottom: 1.45rem;
-    box-shadow: 0 14px 34px rgba(91, 55, 190, .20);
-}
-.hero:after {
-    content: "";
-    position: absolute;
-    right: 5%;
-    top: -42px;
-    font-size: 170px;
-    line-height: 1;
-    color: rgba(255,255,255,.12);
-    transform: rotate(12deg);
-}
-.hero h1 { color: #fff !important; font-size: 2.35rem; margin: 0; font-weight: 850; }
-.hero p { color: #F0EAFE !important; margin: .45rem 0 0; font-size: 1rem; }
-.metric-card {
-    padding: 1rem;
-    border: 1px solid rgba(112,71,235,.15);
-    border-radius: 17px;
-    background: #fff;
-}
-div[data-testid="stMetric"] {
-    padding: 16px 17px;
-    border: 1px solid rgba(112,71,235,.14);
-    border-radius: 17px;
-    background: linear-gradient(145deg, #fff 0%, #F8F5FF 100%);
-    box-shadow: 0 5px 18px rgba(50,35,100,.045);
-}
-div[data-testid="stMetric"] label { color: #77718F; font-weight: 650; }
-div[data-testid="stMetricValue"] { color: #5631C9; font-weight: 800; }
-div[data-testid="stMetricDelta"] { font-weight: 650; }
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #211747 0%, #35216F 58%, #4D2E91 100%);
-}
-[data-testid="stSidebar"] * { color: #F7F3FF !important; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    border-radius: 10px;
-    padding: 5px 8px;
-}
-[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.18); }
-.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
-    border: 0;
-    border-radius: 11px;
-    min-height: 2.65rem;
-    color: white;
-    font-weight: 700;
-    background: linear-gradient(110deg, #7047EB, #8C5CF0);
-    box-shadow: 0 5px 13px rgba(112,71,235,.18);
-    transition: transform .16s ease, box-shadow .16s ease;
-}
-.stButton > button:hover, .stDownloadButton > button:hover,
-.stFormSubmitButton > button:hover {
-    color: white;
-    border: 0;
-    background: linear-gradient(110deg, #5631C9, #7047EB);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(112,71,235,.25);
-}
-div[data-testid="stTextInput"] input,
-div[data-testid="stTextArea"] textarea,
-div[data-testid="stNumberInput"] input {
-    border-radius: 10px;
-    border-color: #DDD5F6;
-    background: #fff;
-}
-div[data-baseweb="select"] > div {
-    border-radius: 10px;
-    border-color: #DDD5F6;
-}
-[data-testid="stTabs"] button[role="tab"] { font-weight: 700; }
-[data-testid="stTabs"] button[aria-selected="true"] {
-    color: #7047EB;
-    border-bottom-color: #7047EB;
-}
-div[data-testid="stExpander"] {
-    border: 1px solid rgba(112,71,235,.17);
-    border-radius: 14px;
-    background: rgba(255,255,255,.78);
-}
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    border-radius: 17px;
-    border-color: rgba(112,71,235,.16);
-    background: rgba(255,255,255,.82);
-}
-[data-testid="stDataFrame"] { border: 1px solid #E8E1FA; border-radius: 12px; }
-hr { border-color: #E8E1FA; }
-.small-muted { color: var(--ev-muted); font-size: .9rem; }
-@media (max-width: 700px) {
-    .hero { padding: 1.35rem; border-radius: 18px; }
-    .hero h1 { font-size: 1.8rem; }
-    .hero:after { right: -2%; font-size: 115px; }
-}
-
-/* Readable light controls: explicit backgrounds + dark foregrounds */
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] [role="combobox"],
-[data-testid="stAppViewContainer"] div[data-baseweb="input"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="textarea"] > div {
-    background-color: #FFFFFF !important;
-    color: #17152B !important;
-    border-color: #CFC4EE !important;
-}
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] *,
-[data-testid="stAppViewContainer"] div[data-baseweb="input"] *,
-[data-testid="stAppViewContainer"] div[data-baseweb="textarea"] * {
-    color: #17152B !important;
-}
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] svg {
-    fill: #45415A !important;
-    color: #45415A !important;
-}
-[data-baseweb="popover"] > div,
-[data-baseweb="menu"],
-[role="listbox"] {
-    background-color: #FFFFFF !important;
-    color: #17152B !important;
-}
-[role="option"] {
-    background-color: #FFFFFF !important;
-    color: #17152B !important;
-}
-[role="option"]:hover,
-[role="option"][aria-selected="true"] {
-    background-color: #F1ECFF !important;
-    color: #211442 !important;
-}
-[data-testid="stAppViewContainer"] [data-testid="stAlert"] {
-    background-color: #F1ECFF !important;
-    border: 1px solid #D9CDF8 !important;
-    color: #211442 !important;
-}
-[data-testid="stAppViewContainer"] [data-testid="stAlert"] *,
-[data-testid="stAppViewContainer"] [data-testid="stAlert"] p {
-    color: #211442 !important;
-}
-
-
-
-/* FINAL ACCESSIBILITY PALETTE: light surfaces, dark text and dark symbols */
-:root {
-    color-scheme: light !important;
-}
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-    background: #FBFAFF !important;
-    color: #17152B !important;
-}
-
-/* Text remains dark throughout the main app */
-[data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] label,
-[data-testid="stAppViewContainer"] span,
-[data-testid="stAppViewContainer"] div,
-[data-testid="stAppViewContainer"] h1,
-[data-testid="stAppViewContainer"] h2,
-[data-testid="stAppViewContainer"] h3 {
-    color: #17152B;
-}
-
-/* Input and select surfaces stay light */
-[data-testid="stAppViewContainer"] input,
-[data-testid="stAppViewContainer"] textarea,
-[data-testid="stAppViewContainer"] div[data-baseweb="input"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="textarea"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
-[data-testid="stAppViewContainer"] div[data-baseweb="select"] [role="combobox"] {
-    background: #FFFFFF !important;
-    color: #17152B !important;
-    -webkit-text-fill-color: #17152B !important;
-    border-color: #CFC4EE !important;
-}
-
-/* Dropdown selected value and menu options */
-[data-baseweb="select"] *,
-[data-baseweb="popover"] *,
-[data-baseweb="menu"] *,
-[role="listbox"] *,
-[role="option"] {
-    color: #17152B !important;
-    -webkit-text-fill-color: #17152B !important;
-}
-[data-baseweb="popover"] > div,
-[data-baseweb="menu"],
-[role="listbox"],
-[role="option"] {
-    background: #FFFFFF !important;
-}
-[role="option"]:hover,
-[role="option"][aria-selected="true"] {
-    background: #F0EBFF !important;
-}
-
-/* Arrows, chevrons, clear buttons and other UI symbols */
-[data-testid="stAppViewContainer"] svg,
-[data-testid="stAppViewContainer"] [data-baseweb="select"] svg,
-[data-testid="stAppViewContainer"] button svg,
-[data-testid="stAppViewContainer"] [role="button"] svg {
-    color: #211442 !important;
-    fill: #211442 !important;
-    stroke: #211442 !important;
-    opacity: 1 !important;
-}
-[data-testid="stAppViewContainer"] button,
-[data-testid="stAppViewContainer"] [role="button"] {
-    color: #211442 !important;
-}
-
-/* Informational and empty-state panels are pale, never dark */
-[data-testid="stAppViewContainer"] [data-testid="stAlert"],
-[data-testid="stAppViewContainer"] [data-testid="stNotification"],
-[data-testid="stAppViewContainer"] [data-testid="stInfo"],
-[data-testid="stAppViewContainer"] [data-testid="stWarning"],
-[data-testid="stAppViewContainer"] [data-testid="stSuccess"] {
-    background: #F0EBFF !important;
-    color: #211442 !important;
-    border: 1px solid #D8CCF4 !important;
-}
-[data-testid="stAppViewContainer"] [data-testid="stAlert"] *,
-[data-testid="stAppViewContainer"] [data-testid="stNotification"] *,
-[data-testid="stAppViewContainer"] [data-testid="stInfo"] *,
-[data-testid="stAppViewContainer"] [data-testid="stWarning"] *,
-[data-testid="stAppViewContainer"] [data-testid="stSuccess"] * {
-    color: #211442 !important;
-}
-
-/* Keep muted helper text readable rather than pale */
-[data-testid="stAppViewContainer"] small,
-[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
-    color: #514B66 !important;
-}
-
-/* Sidebar uses a light surface too, with dark readable text and symbols */
-[data-testid="stSidebar"] {
-    background: #F2EEFC !important;
-}
-[data-testid="stSidebar"] *,
-[data-testid="stSidebar"] svg {
-    color: #211442 !important;
-    fill: #211442 !important;
-    stroke: #211442 !important;
-}
-
+.block-container{padding-top:1.6rem;max-width:1450px}
+.hero{padding:1.5rem 1.8rem;border-radius:18px;background:linear-gradient(120deg,#111827,#263b63);color:white;margin-bottom:1.2rem}
+.hero h1{font-size:2.25rem;margin:0}
+.hero p{color:#dbeafe;margin:.35rem 0 0}
+.metric-card{padding:1rem;border:1px solid rgba(128,128,128,.25);border-radius:14px}
+.small-muted{color:#94a3b8;font-size:.9rem}
+div[data-testid="stMetric"]{padding:12px;border:1px solid rgba(128,128,128,.2);border-radius:12px}
 </style>
 """, unsafe_allow_html=True)
 
 def hero():
-    st.markdown(
-        f'<div class="hero"><h1>{APP_NAME}</h1>'
-        f'<p>{TAGLINE} &nbsp; • &nbsp; Discover. Connect. Celebrate.</p></div>',
-        unsafe_allow_html=True
-    )
+    st.markdown(f'<div class="hero"><h1>🎟️ {APP_NAME}</h1><p>{TAGLINE} &nbsp; • &nbsp; Your complete event ecosystem</p></div>',
+                unsafe_allow_html=True)
 
 def show_login():
     hero()
     left, right = st.columns([1.15, 1])
     with left:
-        st.markdown(
-            """
-            <div style="
-                padding: 1.7rem 1.65rem;
-                border-radius: 22px;
-                background: linear-gradient(145deg, #EEE8FF 0%, #FFF0F4 100%);
-                border: 1px solid #E4DAFF;
-                min-height: 315px;">
-              
-              <h2 style="color:#35216F; margin:.55rem 0;">Your next great experience starts here.</h2>
-              <p style="color:#625A7D; font-size:1.02rem;">
-                Discover experiences, reserve your place, and manage every detail
-                in one beautiful event hub.
-              </p>
-              <div style="margin-top:1.2rem; color:#493B78; line-height:2.0;">
-                Discover seminars, concerts and celebrations<br>
-                Book tickets and access digital confirmations<br>
-                Organisers can track events and attendance
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.subheader("Welcome to your event hub")
+        st.write("Discover experiences, reserve your place, and manage every detail in one platform.")
+        st.markdown("- 🎤 Discover seminars, concerts and celebrations")
+        st.markdown("- 🎫 Book tickets and access digital confirmations")
+        st.markdown("- 📊 Organisers can monitor attendance and performance")
     with right:
         tab_login, tab_register = st.tabs(["Sign in", "Create account"])
         with tab_login:
@@ -369,10 +82,10 @@ def show_login():
 def metric_row(metrics):
     cols = st.columns(4)
     items = [
-        ("Total events", metrics["events"], ""),
-        ("Confirmed bookings", metrics["bookings"], ""),
-        ("Registered users", metrics["users"], ""),
-        ("Revenue (demo)", money(metrics["revenue"]), "")
+        ("Total events", metrics["events"], "🗓️"),
+        ("Confirmed bookings", metrics["bookings"], "🎫"),
+        ("Registered users", metrics["users"], "👥"),
+        ("Revenue (demo)", money(metrics["revenue"]), "💳")
     ]
     for col, (label, value, icon) in zip(cols, items):
         col.metric(f"{icon} {label}", value)
@@ -384,7 +97,7 @@ def event_card(event, user):
             st.subheader(event["title"])
             st.caption(f"{event['category']} • {event['city']} • {event['event_date']} at {event['event_time']}")
             st.write(event["description"] or "An exciting event experience.")
-            st.write(f"{event['venue']}  |  {seats_remaining(event['id'])} seats left")
+            st.write(f"📍 {event['venue']}  |  🎟️ {seats_remaining(event['id'])} seats left")
             st.write(f"**Ticket price: {money(event['price'])}**")
         with b:
             st.write("")
@@ -434,7 +147,7 @@ def page_event_details(user):
         reviews = event_reviews(event_id)
         if reviews:
             for review in reviews:
-                st.write(f"{review['rating']}/5 — **{review['name']}**")
+                st.write(f"⭐ {review['rating']}/5 — **{review['name']}**")
                 st.caption(review["comment"])
         else:
             st.caption("No reviews yet.")
@@ -500,7 +213,7 @@ def page_notifications(user):
     if not items:
         st.info("You are all caught up.")
     for item in items:
-        prefix = ""
+        prefix = "🔵" if not item["is_read"] else "⚪"
         st.write(f"{prefix} {item['message']}")
         st.caption(item["created_at"])
     if items and st.button("Mark all as read"):
@@ -620,13 +333,13 @@ def page_reports():
     c2.metric("Events in database", len(events))
     if bookings:
         content, filename = dataframe_download(bookings, "eventify_bookings.csv")
-        st.download_button("Download bookings CSV", content, filename,
+        st.download_button("⬇️ Download bookings CSV", content, filename,
                            mime="text/csv")
         frame = pd.DataFrame([dict(x) for x in bookings])
         st.dataframe(frame, use_container_width=True)
     if events:
         content, filename = dataframe_download(events, "eventify_events.csv")
-        st.download_button("Download events CSV", content, filename,
+        st.download_button("⬇️ Download events CSV", content, filename,
                            mime="text/csv")
     st.caption("Payment processing in this academic project is simulated; no real money is charged.")
 
@@ -654,7 +367,7 @@ def main():
         show_login()
         return
     with st.sidebar:
-        st.title("EVENTIFY PRO")
+        st.title("🎟️ EVENTIFY PRO")
         st.write(f"Signed in as **{user['name']}**")
         st.caption(f"Role: {user['role'].title()}")
         if user["role"] == "admin":
