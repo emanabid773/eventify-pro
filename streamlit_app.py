@@ -25,8 +25,8 @@ st.markdown("""
     --ev-primary: #7047EB;
     --ev-primary-dark: #5631C9;
     --ev-lavender: #F1ECFF;
-    --ev-ink: #242044;
-    --ev-muted: #77738F;
+    --ev-ink: #211442;
+    --ev-muted: #45415A;
     --ev-coral: #FF718D;
     --ev-teal: #28B9AD;
 }
@@ -41,10 +41,32 @@ st.markdown("""
       linear-gradient(180deg, #FBFAFF 0%, #F7F5FF 100%);
 }
 [data-testid="stHeader"] { background: rgba(251,250,255,.82); }
-h1, h2, h3 { color: var(--ev-ink); letter-spacing: -.025em; }
+h1, h2, h3 { color: var(--ev-ink) !important; letter-spacing: -.025em; }
+/* High-contrast typography across Streamlit widgets */
+html, body, [data-testid="stAppViewContainer"],
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] li,
+[data-testid="stAppViewContainer"] .stMarkdown,
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
+    color: #17152B;
+}
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] { color: #45415A !important; }
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p,
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] label { color: #211442 !important; font-weight: 650; }
+[data-testid="stAppViewContainer"] input,
+[data-testid="stAppViewContainer"] textarea,
+[data-testid="stAppViewContainer"] [data-baseweb="select"] *,
+[data-testid="stAppViewContainer"] [data-baseweb="input"] * {
+    color: #17152B !important;
+}
+[data-testid="stAppViewContainer"] input::placeholder,
+[data-testid="stAppViewContainer"] textarea::placeholder { color: #777386 !important; opacity: 1; }
+[data-testid="stAppViewContainer"] [data-testid="stDataFrame"] { color: #17152B !important; }
+[data-testid="stAppViewContainer"] [data-testid="stAlert"] { color: #17152B; }
 h1 { font-weight: 800; }
 h2, h3 { font-weight: 750; }
-p, label, .stMarkdown { color: #393653; }
+p, label, .stMarkdown { color: #17152B; }
 .hero {
     position: relative;
     overflow: hidden;
@@ -80,7 +102,7 @@ div[data-testid="stMetric"] {
     background: linear-gradient(145deg, #fff 0%, #F8F5FF 100%);
     box-shadow: 0 5px 18px rgba(50,35,100,.045);
 }
-div[data-testid="stMetric"] label { color: #77718F; font-weight: 650; }
+div[data-testid="stMetric"] label { color: #45415A !important; font-weight: 700; }
 div[data-testid="stMetricValue"] { color: #5631C9; font-weight: 800; }
 div[data-testid="stMetricDelta"] { font-weight: 650; }
 [data-testid="stSidebar"] {
@@ -138,7 +160,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 [data-testid="stDataFrame"] { border: 1px solid #E8E1FA; border-radius: 12px; }
 hr { border-color: #E8E1FA; }
-.small-muted { color: var(--ev-muted); font-size: .9rem; }
+.small-muted { color: #45415A !important; font-size: .9rem; }
 @media (max-width: 700px) {
     .hero { padding: 1.35rem; border-radius: 18px; }
     .hero h1 { font-size: 1.8rem; }
