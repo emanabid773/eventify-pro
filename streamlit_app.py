@@ -20,29 +20,167 @@ ensure_default_admin()
 
 st.markdown("""
 <style>
-.block-container{padding-top:1.6rem;max-width:1450px}
-.hero{padding:1.5rem 1.8rem;border-radius:18px;background:linear-gradient(120deg,#111827,#263b63);color:white;margin-bottom:1.2rem}
-.hero h1{font-size:2.25rem;margin:0}
-.hero p{color:#dbeafe;margin:.35rem 0 0}
-.metric-card{padding:1rem;border:1px solid rgba(128,128,128,.25);border-radius:14px}
-.small-muted{color:#94a3b8;font-size:.9rem}
-div[data-testid="stMetric"]{padding:12px;border:1px solid rgba(128,128,128,.2);border-radius:12px}
+/* EVENTIFY PRO — vibrant lavender, violet and coral visual system */
+:root {
+    --ev-primary: #7047EB;
+    --ev-primary-dark: #5631C9;
+    --ev-lavender: #F1ECFF;
+    --ev-ink: #242044;
+    --ev-muted: #77738F;
+    --ev-coral: #FF718D;
+    --ev-teal: #28B9AD;
+}
+.block-container {
+    padding-top: 1.65rem;
+    padding-bottom: 3rem;
+    max-width: 1480px;
+}
+[data-testid="stAppViewContainer"] {
+    background:
+      radial-gradient(ellipse at 8% 0%, rgba(112,71,235,.075), transparent 34%),
+      linear-gradient(180deg, #FBFAFF 0%, #F7F5FF 100%);
+}
+[data-testid="stHeader"] { background: rgba(251,250,255,.82); }
+h1, h2, h3 { color: var(--ev-ink); letter-spacing: -.025em; }
+h1 { font-weight: 800; }
+h2, h3 { font-weight: 750; }
+p, label, .stMarkdown { color: #393653; }
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 1.8rem 2rem;
+    border-radius: 24px;
+    background: linear-gradient(118deg, #5631C9 0%, #7047EB 52%, #A56AF2 100%);
+    color: #fff;
+    margin-bottom: 1.45rem;
+    box-shadow: 0 14px 34px rgba(91, 55, 190, .20);
+}
+.hero:after {
+    content: "✦";
+    position: absolute;
+    right: 5%;
+    top: -42px;
+    font-size: 170px;
+    line-height: 1;
+    color: rgba(255,255,255,.12);
+    transform: rotate(12deg);
+}
+.hero h1 { color: #fff !important; font-size: 2.35rem; margin: 0; font-weight: 850; }
+.hero p { color: #F0EAFE !important; margin: .45rem 0 0; font-size: 1rem; }
+.metric-card {
+    padding: 1rem;
+    border: 1px solid rgba(112,71,235,.15);
+    border-radius: 17px;
+    background: #fff;
+}
+div[data-testid="stMetric"] {
+    padding: 16px 17px;
+    border: 1px solid rgba(112,71,235,.14);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #fff 0%, #F8F5FF 100%);
+    box-shadow: 0 5px 18px rgba(50,35,100,.045);
+}
+div[data-testid="stMetric"] label { color: #77718F; font-weight: 650; }
+div[data-testid="stMetricValue"] { color: #5631C9; font-weight: 800; }
+div[data-testid="stMetricDelta"] { font-weight: 650; }
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #211747 0%, #35216F 58%, #4D2E91 100%);
+}
+[data-testid="stSidebar"] * { color: #F7F3FF !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 10px;
+    padding: 5px 8px;
+}
+[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.18); }
+.stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
+    border: 0;
+    border-radius: 11px;
+    min-height: 2.65rem;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(110deg, #7047EB, #8C5CF0);
+    box-shadow: 0 5px 13px rgba(112,71,235,.18);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    color: white;
+    border: 0;
+    background: linear-gradient(110deg, #5631C9, #7047EB);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(112,71,235,.25);
+}
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stNumberInput"] input {
+    border-radius: 10px;
+    border-color: #DDD5F6;
+    background: #fff;
+}
+div[data-baseweb="select"] > div {
+    border-radius: 10px;
+    border-color: #DDD5F6;
+}
+[data-testid="stTabs"] button[role="tab"] { font-weight: 700; }
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: #7047EB;
+    border-bottom-color: #7047EB;
+}
+div[data-testid="stExpander"] {
+    border: 1px solid rgba(112,71,235,.17);
+    border-radius: 14px;
+    background: rgba(255,255,255,.78);
+}
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 17px;
+    border-color: rgba(112,71,235,.16);
+    background: rgba(255,255,255,.82);
+}
+[data-testid="stDataFrame"] { border: 1px solid #E8E1FA; border-radius: 12px; }
+hr { border-color: #E8E1FA; }
+.small-muted { color: var(--ev-muted); font-size: .9rem; }
+@media (max-width: 700px) {
+    .hero { padding: 1.35rem; border-radius: 18px; }
+    .hero h1 { font-size: 1.8rem; }
+    .hero:after { right: -2%; font-size: 115px; }
+}
 </style>
 """, unsafe_allow_html=True)
 
 def hero():
-    st.markdown(f'<div class="hero"><h1>🎟️ {APP_NAME}</h1><p>{TAGLINE} &nbsp; • &nbsp; Your complete event ecosystem</p></div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="hero"><h1>✦ {APP_NAME}</h1>'
+        f'<p>{TAGLINE} &nbsp; • &nbsp; Discover. Connect. Celebrate.</p></div>',
+        unsafe_allow_html=True
+    )
 
 def show_login():
     hero()
     left, right = st.columns([1.15, 1])
     with left:
-        st.subheader("Welcome to your event hub")
-        st.write("Discover experiences, reserve your place, and manage every detail in one platform.")
-        st.markdown("- 🎤 Discover seminars, concerts and celebrations")
-        st.markdown("- 🎫 Book tickets and access digital confirmations")
-        st.markdown("- 📊 Organisers can monitor attendance and performance")
+        st.markdown(
+            """
+            <div style="
+                padding: 1.7rem 1.65rem;
+                border-radius: 22px;
+                background: linear-gradient(145deg, #EEE8FF 0%, #FFF0F4 100%);
+                border: 1px solid #E4DAFF;
+                min-height: 315px;">
+              <div style="font-size:2.2rem;">🎉 ✨ 🎟️</div>
+              <h2 style="color:#35216F; margin:.55rem 0;">Your next great experience starts here.</h2>
+              <p style="color:#625A7D; font-size:1.02rem;">
+                Discover experiences, reserve your place, and manage every detail
+                in one beautiful event hub.
+              </p>
+              <div style="margin-top:1.2rem; color:#493B78; line-height:2.0;">
+                🎤 &nbsp; Discover seminars, concerts and celebrations<br>
+                🎫 &nbsp; Book tickets and access digital confirmations<br>
+                📊 &nbsp; Organisers can track events and attendance
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
     with right:
         tab_login, tab_register = st.tabs(["Sign in", "Create account"])
         with tab_login:
