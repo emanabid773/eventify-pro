@@ -1,0 +1,8 @@
+"""Central configuration for EVENTIFY PRO."""
+APP_NAME = "EVENTIFY PRO"
+TAGLINE = "Plan smarter. Celebrate better."
+DB_PATH = "eventify.db"
+CURRENCY = "PKR"
+DEFAULT_ADMIN_EMAIL = "admin@eventify.local"
+DEFAULT_ADMIN_PASSWORD = "Admin@123"
+PAGE_ICON = "🎟️"

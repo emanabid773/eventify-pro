@@ -1,0 +1,12 @@
+EVENTIFY PRO FILES
+-------------------
+streamlit_app.py : Streamlit user interface and navigation
+database.py      : SQLite schema and database helpers
+auth.py           : Password hashing and login/registration
+services.py       : Event, booking, payment, review and reporting logic
+utils.py          : QR tickets, money formatting and CSV exports
+config.py         : Application settings
+requirements.txt  : Python dependencies
+README.md         : Installation and deployment guide
+
+Database file eventify.db is created automatically when the app starts.
